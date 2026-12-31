@@ -19,14 +19,13 @@ function render(r) {
     const section=make("section",undefined,"chart-card");section.append(make("h4",r.trends.title),make("p","Hourly readings · dashed line is the synthetic baseline","chart-caption"));
     const svg=(tag,attrs)=>{const node=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node};
     for(const line of r.trends.series){
-      const series=make("div",undefined,"series-card"),head=make("div",undefined,"series-head");head.append(make("b",line.label),make("span",line.values.at(-1).toFixed(2)+" "+line.unit));series.append(head);
+      const series=make("div",undefined,"series-card"),head=make("div",undefined,"series-head");head.append(make("b",line.label+" · baseline "+line.baseline+" "+line.unit),make("span",line.values.at(-1).toFixed(2)+" "+line.unit));series.append(head);
       const lo=Math.min(...line.values,line.baseline),hi=Math.max(...line.values,line.baseline),pad=Math.max((hi-lo)*.15,.04),min=lo-pad,max=hi+pad;
       const plot=svg("svg",{viewBox:"0 0 500 91",role:"img","aria-label":line.label+" hourly trend in "+line.unit,class:"line-chart"});
       const x=i=>8+484*i/(line.values.length-1), y=v=>8+60*(max-v)/(max-min);
       for(const v of [min,(min+max)/2,max])plot.append(svg("line",{x1:8,y1:y(v),x2:492,y2:y(v),stroke:"#e1e8f1","stroke-width":1}));
-      plot.append(svg("line",{x1:8,y1:y(line.baseline),x2:492,y2:y(line.baseline),stroke:"#8796a9","stroke-width":1.5,"stroke-dasharray":"5 5"}));
       const points=line.values.map((v,i)=>x(i)+","+y(v)).join(" ");
-      plot.append(svg("polygon",{points:"8,68 "+points+" 492,68",fill:"var(--tint)"}),svg("polyline",{points,fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"}));
+      plot.append(svg("polygon",{points:"8,68 "+points+" 492,68",fill:"var(--tint)"}),svg("line",{x1:8,y1:y(line.baseline),x2:492,y2:y(line.baseline),stroke:"#65778c","stroke-width":1.7,"stroke-dasharray":"5 5"}),svg("polyline",{points,fill:"none",stroke:"var(--accent)","stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"}));
       line.values.forEach((v,i)=>{const c=svg("circle",{cx:x(i),cy:y(v),r:2.8,fill:"var(--accent)"});const title=svg("title",{});title.textContent="Hour "+(i+1)+": "+v+" "+line.unit;c.append(title);plot.append(c)});
       const a=svg("text",{x:8,y:86,class:"axis-label"});a.textContent="Hour 1 · "+lo.toFixed(1)+"–"+hi.toFixed(1)+" "+line.unit;
       const b=svg("text",{x:492,y:86,"text-anchor":"end",class:"axis-label"});b.textContent="Hour "+line.values.length;plot.append(a,b);series.append(plot);section.append(series);
