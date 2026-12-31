@@ -6,6 +6,22 @@ Analyze synthetic pump telemetry, estimate equipment risk, and prepare a human-r
 
 **Interactive local AI case study** · Python · NumPy · FastAPI · SQLite · browser dashboard · no API key
 
+## Live application screenshots
+
+Captured from the running FastAPI dashboard in a real Chromium browser via the [successful GitHub Actions workflow](https://github.com/HardikPaghdar/ai-predictive-maintenance-agent/actions/runs/52907550189). All data is synthetic.
+
+### Workflow result
+
+![Actual dashboard after running the sample](docs/images/browser-workflow.png)
+
+### Human review recorded
+
+![Actual dashboard after confirmation](docs/images/browser-confirmed.png)
+
+[Mobile screenshot](docs/images/browser-mobile.png) · [API execution report](docs/images/workflow.png) · [API review report](docs/images/confirmed.png)
+
+The API reports are rendered from executed API responses rather than mock application screenshots.
+
 ## Case study
 An industrial operations team wants to understand how historical vibration, temperature, current and service interval could help prioritize maintenance reviews. The demo accepts a short fictional pump telemetry window and produces a transparent risk score, baseline comparison, hourly trend charts and a review plan.
 
