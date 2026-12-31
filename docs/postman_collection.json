@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "AI Predictive Maintenance Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Configuration",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/config",
+        "header": []
+      }
+    },
+    {
+      "name": "Run sample",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"asset\": \"DEMO-PUMP-042\",\n  \"service_hours\": 1380,\n  \"telemetry\": \"55,1.5,8.0\\n56,1.6,8.2\\n57,1.7,8.1\\n58,1.8,8.4\\n60,2.0,8.6\\n62,2.2,8.9\\n65,2.5,9.2\\n67,2.8,9.6\\n70,3.0,10.0\\n73,3.3,10.4\\n76,3.6,10.8\\n79,3.9,11.2\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"runId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs",
+        "header": []
+      }
+    },
+    {
+      "name": "Record review",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/action",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Record maintenance review plan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Export run",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/runs/{{runId}}/download",
+        "header": []
+      }
+    }
+  ]
+}
