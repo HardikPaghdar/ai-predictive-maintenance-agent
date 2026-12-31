@@ -1,0 +1,49 @@
+{
+  "brand": "Asset Health",
+  "icon": "\u25c7",
+  "industry": "INDUSTRIAL IOT & MAINTENANCE",
+  "title": "AI Predictive Maintenance Agent",
+  "accent": "#156b72",
+  "tint": "#dff5f2",
+  "description": "Analyze synthetic pump telemetry, estimate equipment risk, and prepare a human-reviewed maintenance plan.",
+  "form_title": "Asset & hourly telemetry",
+  "form_subtitle": "Use a fictional pump ID. Enter 6\u201348 chronological hourly CSV rows without headers: temperature (\u00b0C), vibration RMS (mm/s), motor current (A).",
+  "steps": [
+    [
+      "Read telemetry",
+      "Validate hourly measurements"
+    ],
+    [
+      "Estimate risk",
+      "Compare baseline and fitted model"
+    ],
+    [
+      "Plan review",
+      "Record a local maintenance plan"
+    ]
+  ],
+  "fields": [
+    {
+      "name": "asset",
+      "label": "Fictional asset ID"
+    },
+    {
+      "name": "service_hours",
+      "label": "Hours since last service",
+      "type": "number",
+      "min": 0,
+      "max": 20000
+    },
+    {
+      "name": "telemetry",
+      "label": "Telemetry \u00b7 \u00b0C, mm/s, A",
+      "type": "textarea",
+      "rows": 12
+    }
+  ],
+  "sample": {
+    "asset": "DEMO-PUMP-042",
+    "service_hours": 1380,
+    "telemetry": "55,1.5,8.0\n56,1.6,8.2\n57,1.7,8.1\n58,1.8,8.4\n60,2.0,8.6\n62,2.2,8.9\n65,2.5,9.2\n67,2.8,9.6\n70,3.0,10.0\n73,3.3,10.4\n76,3.6,10.8\n79,3.9,11.2"
+  }
+}
